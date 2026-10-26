@@ -2,7 +2,11 @@ const root=document.querySelector('#site-content'),dialog=document.querySelector
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const siteBase=new URL('./',document.currentScript?.src||new URL('app.js',location.href).href);
 const url=s=>{if(!s)return '';if(/^\/(assets|media)\/[\w./-]+$/.test(s))return new URL(s.slice(1),siteBase).href;try{let u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}};
-const videoUrl=s=>/^\/media\/[\w./-]+\.mp4$/i.test(s)?`${url(s)}?v=20261012-mobile`:url(s);
+const videoUrl=s=>/^\/media\/[\w./-]+\.mp4$/i.test(s)?`${url(s)}?v=20261026-video-light`:url(s);
+const mobileVideoSources=(()=>{try{return JSON.parse(document.querySelector('#mobile-video-sources')?.textContent||'{}')}catch{return {}}})();
+const prefersLightVideo=()=>matchMedia('(max-width:900px)').matches||/iPhone|iPad|iPod|Android|MicroMessenger/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)||navigator.connection?.saveData===true||/^(?:slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType||'');
+const lightVideoFile=source=>Object.prototype.hasOwnProperty.call(mobileVideoSources,source)&&/^\/media\/mobile\/[\w.-]+\.mp4$/i.test(mobileVideoSources[source])?mobileVideoSources[source]:source;
+const selectedVideoFile=source=>prefersLightVideo()?lightVideoFile(source):source;
 const image=(src,alt)=>src?`<img src="${esc(url(src))}" alt="${esc(alt)}" loading="lazy">`:'';
 const categories={films:'视频作品',decks:'策划案',products:'产品详情页',accounts:'运营账号'};
 let content,revision='',animationCleanup=()=>{},slideIndex=0,slideTitle='',lastFocus;
@@ -184,8 +188,8 @@ function setupVideoPlayback(){
   const waiting=()=>{clearTimeout(timeout);message('视频加载中…');timeout=setTimeout(()=>message('加载时间较长，可以点「直接打开视频」观看。'),12000);};
   const playing=()=>{clearTimeout(timeout);message('');sync();};
   const pause=()=>{wantsPlay=false;clearTimeout(timeout);message('');sync();};
-  const error=()=>{clearTimeout(timeout);message('暂时无法在此播放，可以点「直接打开视频」，或在 Safari 中打开本页。');sync();};
-  const start=()=>{wantsPlay=true;const token=++attempt;waiting();try{const result=video.play();if(result&&typeof result.catch==='function')result.catch(()=>{if(disposed||!wantsPlay||token!==attempt)return;clearTimeout(timeout);message('请点「播放视频」重试，或点「直接打开视频」观看。');sync();});}catch{error();}};
+  const error=()=>{clearTimeout(timeout);const code=video.error?.code;message(code===2?'视频连接中断，请重试，或点「直接打开视频」观看。':code===3?'当前浏览器未能解码视频，可以点「直接打开视频」，或在 Safari 中观看。':'暂时无法在此播放，可以点「直接打开视频」，或在 Safari 中打开本页。');sync();};
+  const start=()=>{wantsPlay=true;const token=++attempt;waiting();try{const result=video.play();if(result&&typeof result.catch==='function')result.catch(reason=>{if(disposed||!wantsPlay||token!==attempt)return;clearTimeout(timeout);message(reason?.name==='NotAllowedError'?'请再点一次「播放视频」开始播放。':'请点「播放视频」重试，或点「直接打开视频」观看。');sync();});}catch{error();}};
   const toggle=()=>{if(video.paused||video.ended)start();else video.pause();};
   video.addEventListener('playing',playing);video.addEventListener('pause',pause);video.addEventListener('ended',sync);video.addEventListener('waiting',waiting);video.addEventListener('error',error);
   videoController={toggle};mediaCleanup=()=>{disposed=true;clearTimeout(timeout);video.removeEventListener('playing',playing);video.removeEventListener('pause',pause);video.removeEventListener('ended',sync);video.removeEventListener('waiting',waiting);video.removeEventListener('error',error);video.pause();video.removeAttribute('src');video.load();};
@@ -214,7 +218,10 @@ function openWork(kind,id){
     if(document)openDeckReader(item,document);
     else body.innerHTML=`<div class="preview-placeholder"><b>策划案</b><p>逐页预览暂时无法加载，可在下方查看完整 PDF。</p></div>${info}${caseStudyDetails(item)}`;
   }else{
-    if(kind==='films'&&item.file)media=`<div class="preview-media"><video controls playsinline webkit-playsinline preload="metadata" ${item.cover?`poster="${esc(url(item.cover))}"`:''} src="${esc(videoUrl(item.file))}"></video></div><div class="video-toolbar"><button type="button" data-video-action="toggle">播放视频</button><a href="${esc(videoUrl(item.file))}" target="_blank" rel="noopener noreferrer">直接打开视频</a></div><p class="video-status" role="status" hidden></p>`;
+    if(kind==='films'&&item.file){
+      const selected=selectedVideoFile(item.file),light=lightVideoFile(item.file),alternate=selected===item.file?light:item.file;
+      media=`<div class="preview-media"><video controls playsinline webkit-playsinline preload="metadata" ${item.cover?`poster="${esc(url(item.cover))}"`:''} src="${esc(videoUrl(selected))}"></video></div><div class="video-toolbar"><button type="button" data-video-action="toggle">播放视频</button><a href="${esc(videoUrl(selected))}" target="_blank" rel="noopener noreferrer">直接打开视频</a>${alternate!==selected?`<a href="${esc(videoUrl(alternate))}" target="_blank" rel="noopener noreferrer">${selected===item.file?'流畅版':'查看高清原片'}</a>`:''}</div><p class="video-status" role="status" hidden></p>`;
+    }
     else if(embedded)media=`<div class="preview-media"><iframe title="${esc(item.title)}" src="${embedded}" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
     else if(item.cover)media=`<div class="preview-media">${image(item.cover,item.title)}${item.demo?'<span class="preview-label">示例封面 · 真实作品待添加</span>':''}</div>`;
     else media=`<div class="preview-placeholder"><b>${esc(categories[kind])}</b><p>${item.file?'原始文件可在下方下载':item.url?'通过下方链接查看完整内容':'内容整理中'}</p></div>`;

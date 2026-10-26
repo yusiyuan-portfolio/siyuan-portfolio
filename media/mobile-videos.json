@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "videos": {
+    "/media/20796110-497d-4603-b1a6-0cd8e84d7cb5.mp4": {
+      "src": "/media/mobile/20796110-497d-4603-b1a6-0cd8e84d7cb5.mp4",
+      "sourceHash": "b99b71be861212ae4bdf91f024191aa6a9cc4f02f3b280285bc988362eb48c18",
+      "outputHash": "aba63134572a0a35cc62fb02de02f38b2d96486c228d4f72451bf81737c8cab6",
+      "bytes": 21111304,
+      "sourceBytes": 58744745,
+      "duration": 126.549,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 25.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "bufsize": "2800k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    },
+    "/media/e52b654e-cbe9-4df1-a936-f07c9587fa47.mp4": {
+      "src": "/media/mobile/e52b654e-cbe9-4df1-a936-f07c9587fa47.mp4",
+      "sourceHash": "fe66ca7eda8f300c83f0d11b54e5f5f891cf1e9c783e622fd0749e08633f6411",
+      "outputHash": "abae58a6d9f72c56b827332ef3445510d9c60ffdb79b6ef574dd51e0e92df386",
+      "bytes": 4439562,
+      "sourceBytes": 47980638,
+      "duration": 43.049,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 29.97,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "bufsize": "2800k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    },
+    "/media/da758cc5-d03d-4d00-a914-2d37a39c5df5.mp4": {
+      "src": "/media/mobile/da758cc5-d03d-4d00-a914-2d37a39c5df5.mp4",
+      "sourceHash": "f42ce0640dac421890b43c0c277e75cc571b12dd5bcb3af1d3f795d747b0ce92",
+      "outputHash": "6058d23effb7c7e827b7189de3829309612798c8c01f84676bbba75c839e1485",
+      "bytes": 14781801,
+      "sourceBytes": 46960452,
+      "duration": 96.534,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 25.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "bufsize": "2800k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    },
+    "/media/7eb09337-dbe6-4550-8a69-ca8ba026cfe7.mp4": {
+      "src": "/media/mobile/7eb09337-dbe6-4550-8a69-ca8ba026cfe7.mp4",
+      "sourceHash": "7e4e610b1c02b4cd4cc8e37f5953130a96aba921b211d7cbc705a0ff01cf1b92",
+      "outputHash": "87ab6211de891dc872b4da690231cc31e01a0dbd4ce04464cc37b75dcee23282",
+      "bytes": 5172712,
+      "sourceBytes": 6208264,
+      "duration": 30.0,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 30.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "bufsize": "2800k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    },
+    "/media/8fc76c57-2b25-4c9b-9199-35488a1f3ee8.mp4": {
+      "src": "/media/mobile/8fc76c57-2b25-4c9b-9199-35488a1f3ee8.mp4",
+      "sourceHash": "aeadd714f51ec5c9e5eb59b4e54e88e547bdb23b676d3d0dcf618cc90c6a4f6e",
+      "outputHash": "bed370ba367828c8a87d216a14d93a778425acd1e6603a86d87dd5d9200d3c0f",
+      "bytes": 5877161,
+      "sourceBytes": 6799518,
+      "duration": 35.8,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 30.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "bufsize": "2800k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    },
+    "/media/ab5f79e7-231b-40d9-a048-69ec4477cab8.mp4": {
+      "src": "/media/mobile/ab5f79e7-231b-40d9-a048-69ec4477cab8.mp4",
+      "sourceHash": "18bfa105829c6cdd44a8728845174010133f5873da8069ac00edb8e16b794ec8",
+      "outputHash": "0a2867dd8009773d5c2cfee7fa354e7fa3e1ebeaa712b198a63e1df1918fe8ec",
+      "bytes": 5865463,
+      "sourceBytes": 8100180,
+      "duration": 50.934,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 30.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "bufsize": "2800k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    },
+    "/media/9769889f-b408-4c17-b732-d340b83cfb47.mp4": {
+      "src": "/media/mobile/9769889f-b408-4c17-b732-d340b83cfb47.mp4",
+      "sourceHash": "0878a133003b1207cf6772ac89a889a232998b70d63d9ae6190fe81c806639f2",
+      "outputHash": "961780a5ae6ffb06e25ffb5654202c5bb0372ad526b6263e08f6292d40ebe21a",
+      "bytes": 3328629,
+      "sourceBytes": 5251423,
+      "duration": 30.016,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 30.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "bufsize": "2800k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    }
+  }
+}

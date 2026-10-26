@@ -45,7 +45,7 @@ dialog{max-height:92vh;max-height:92svh;overflow:auto;overscroll-behavior:contai
 .deck-reader-nav button:disabled{opacity:.35;cursor:default}
 .deck-toolbar button:disabled{opacity:.45;cursor:default}
 @media(prefers-reduced-motion:reduce){.deck-viewport .deck-page-image{transition:none;opacity:1}}
-.video-toolbar{display:flex;align-items:center;gap:24px;padding:16px 24px 2px}
+.video-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;padding:16px 24px 2px}
 .preview-media video{object-fit:contain;background:#0b0e0c}
 .preview-fallback:before{content:'';position:fixed;inset:0;z-index:70;background:#000b;backdrop-filter:blur(10px)}
 dialog.dialog-fallback{position:fixed;inset:20px 0;z-index:80;margin:auto;height:fit-content}
