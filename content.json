@@ -132,6 +132,94 @@
       "preview": "",
       "url": "",
       "demo": false
+    },
+    {
+      "id": "tiktok-7706462779615497503",
+      "title": "E100D 开箱",
+      "subtitle": "独立完成脚本、拍摄和剪辑",
+      "description": "",
+      "platform": "TikTok",
+      "cover": "/media/tt-7706462779615497503.png",
+      "file": "",
+      "preview": "",
+      "url": "https://www.tiktok.com/@jackery.inc/video/7706462779615497503",
+      "demo": false,
+      "filmGroup": "social",
+      "metrics": {
+        "views": 402700,
+        "likes": 1924,
+        "comments": 65,
+        "shares": 200,
+        "saves": 585
+      },
+      "asOf": "2026-12-07",
+      "duration": 11
+    },
+    {
+      "id": "tiktok-7707602633376189726",
+      "title": "E100D 充电挑战",
+      "subtitle": "独立完成脚本、拍摄和剪辑",
+      "description": "",
+      "platform": "TikTok",
+      "cover": "/media/tt-7707602633376189726.png",
+      "file": "",
+      "preview": "",
+      "url": "https://www.tiktok.com/@jackery.inc/video/7707602633376189726",
+      "demo": false,
+      "filmGroup": "social",
+      "metrics": {
+        "views": 20300,
+        "likes": 51,
+        "comments": 2,
+        "shares": 1,
+        "saves": 7
+      },
+      "asOf": "2026-12-07",
+      "duration": 27
+    },
+    {
+      "id": "tiktok-7707223120532458782",
+      "title": "FridgeGuard 开箱",
+      "subtitle": "独立完成脚本、拍摄和剪辑",
+      "description": "",
+      "platform": "TikTok",
+      "cover": "/media/tt-7707223120532458782.png",
+      "file": "",
+      "preview": "",
+      "url": "https://www.tiktok.com/@jackery.inc/video/7707223120532458782",
+      "demo": false,
+      "filmGroup": "social",
+      "metrics": {
+        "views": 34000,
+        "likes": 71,
+        "comments": 6,
+        "shares": 5,
+        "saves": 17
+      },
+      "asOf": "2026-12-07",
+      "duration": 18
+    },
+    {
+      "id": "tiktok-7695715435076930846",
+      "title": "HP 1000 Plus v2 户外充电",
+      "subtitle": "独立完成脚本、拍摄和剪辑",
+      "description": "",
+      "platform": "TikTok",
+      "cover": "/media/tt-7695715435076930846.png",
+      "file": "",
+      "preview": "",
+      "url": "https://www.tiktok.com/@jackery.inc/video/7695715435076930846",
+      "demo": false,
+      "filmGroup": "social",
+      "metrics": {
+        "views": 5582,
+        "likes": 29,
+        "comments": 0,
+        "shares": 2,
+        "saves": 4
+      },
+      "asOf": "2026-12-07",
+      "duration": 8
     }
   ],
   "decks": [

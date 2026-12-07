@@ -36,6 +36,7 @@ const filmCollections=[
     'jackery-hp3600-plus','jackery-e5000-plus',
     'c36c60df-b1ba-4ac9-a608-0b0ba8d7add1','9a6d58e1-a3c7-4af3-929f-ba9628fb5747'
   ]},
+  {key:'social',title:'社媒视频',short:'社媒视频',ids:[]},
   {key:'campus',title:'大学作品',short:'大学作品',ids:[
     '1c48d6cf-c3f0-429d-b1a9-170bf92bf64a','film-2','0ee7eca6-3f75-426f-b7a2-57ead8456414'
   ]},
@@ -61,6 +62,35 @@ function groupFilms(films){
   if(remaining.size)groups.push({key:'other',title:'其他作品',short:'其他',items:[...remaining.values()]});
   return groups.filter(group=>group.items.length);
 }
+const socialNumber=new Intl.NumberFormat('zh-CN');
+function renderSocialFilms(items){
+  const format=n=>socialNumber.format(n);
+  const sum=field=>format(items.reduce((total,item)=>total+item.metrics[field],0));
+  const updated=items.map(item=>item.asOf).sort()[0].replaceAll('-','.');
+  const details=[['likes','赞'],['comments','评论'],['saves','收藏'],['shares','分享']];
+  const cards=items.map(item=>{
+    const viewCount=format(item.metrics.views);
+    const detailsHtml=details.map(([field,label])=>`<div><dt>${label}</dt><dd>${format(item.metrics[field])}</dd></div>`).join('');
+    const time=Math.floor(item.duration/60)+':'+String(item.duration%60).padStart(2,'0');
+    return `<a class="social-work reveal" data-id="${esc(item.id)}" href="${esc(url(item.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(item.title)}，自然流播放 ${viewCount} 次，在 TikTok 观看">
+      <div class="social-poster">${image(item.cover,'')}
+        <div class="social-strip"><span class="social-views"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 2L12 8L2 14Z" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.6"/></svg>${viewCount}<small>播放</small></span><span class="social-time">${time}</span></div>
+      </div>
+      <h4>${esc(item.title)}<span aria-hidden="true">↗</span></h4>
+      <dl class="social-stats">${detailsHtml}</dl>
+    </a>`;
+  }).join('');
+  return `<div class="social-intro">
+    <div class="social-byline"><span>TikTok <span>@jackery.inc</span></span><span class="social-source">自然流</span></div>
+    <p>${esc(items[0].subtitle)}</p>
+    <dl class="social-totals">
+      <div><dt>累计播放</dt><dd>${sum('views')}</dd></div>
+      <div><dt>点赞</dt><dd>${sum('likes')}</dd></div>
+      <div><dt>收藏</dt><dd>${sum('saves')}</dd></div>
+    </dl>
+    <div class="social-note"><span>数据截至 ${esc(updated)}</span><span>点击封面前往 TikTok ↗</span></div>
+  </div><div class="social-grid">${cards}</div>`;
+}
 function renderFilmGroups(films){
   const groups=groupFilms(films);
   const nav=groups.map(({key,title,short,items})=>
@@ -70,7 +100,7 @@ function renderFilmGroups(films){
   const list=groups.map(({key,title,items})=>
     `<div class="film-group" id="films-${key}" role="group" aria-labelledby="films-${key}-title">
       <h3 class="film-group-title" id="films-${key}-title">${title}<span>${items.length} 部</span></h3>
-      <div class="film-list">${items.map(item=>renderFilmCard(item,number++)).join('')}</div>
+      ${key==='social'?renderSocialFilms(items):`<div class="film-list">${items.map(item=>renderFilmCard(item,number++)).join('')}</div>`}
     </div>`
   ).join('');
   return `<div class="films-layout">
