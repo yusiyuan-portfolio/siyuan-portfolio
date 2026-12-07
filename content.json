@@ -14,6 +14,18 @@
   },
   "films": [
     {
+      "id": "jackery-explorer-100d",
+      "title": "Jackery Explorer 100D 产品片",
+      "subtitle": "剪辑、AI修改画面",
+      "description": "",
+      "platform": "YouTube",
+      "cover": "/media/jackery-explorer-100d.jpg",
+      "file": "",
+      "preview": "",
+      "url": "https://www.youtube.com/watch?v=-aQk2T6iE5Y",
+      "demo": false
+    },
+    {
       "id": "c36c60df-b1ba-4ac9-a608-0b0ba8d7add1",
       "title": "Jackery 1000 Plus v2 产品片",
       "subtitle": "前期与产品经理和销售拉齐产品信息，独立策划文字脚本，沟通各方供应商参与配音演员、选角、分镜头脚本规划等流程。全程跟进拍摄和剪辑执行，预期时间内完成高质量交付",
