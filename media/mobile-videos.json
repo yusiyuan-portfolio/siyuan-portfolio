@@ -168,6 +168,54 @@
         "audioBitrate": "96k",
         "audioChannels": 2
       }
+    },
+    "/media/jackery-hp3600-plus.mp4": {
+      "src": "/media/mobile/jackery-hp3600-plus.mp4",
+      "sourceHash": "77e88742596570b0e0659e8f5577d0bb6799d0c9744eaa94030d6f4d204bd402",
+      "outputHash": "55c46bed8e2649fee0d55db2591b31f3ab64f932c3e4397be77112c96b1345a6",
+      "bytes": 16693514,
+      "sourceBytes": 56205966,
+      "duration": 166.1,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 25.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1250k",
+        "bufsize": "2500k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
+    },
+    "/media/jackery-e5000-plus.mp4": {
+      "src": "/media/mobile/jackery-e5000-plus.mp4",
+      "sourceHash": "218973f7ef08ba130075152f9bccb1c2c60c990471b1d3fe81fe01e8a1e61877",
+      "outputHash": "fbdd525f9824b548c82ecaf265d1188a1815194ed63dadb3bced56d2b9b01e98",
+      "bytes": 24402642,
+      "sourceBytes": 80703934,
+      "duration": 201.236,
+      "width": 1280,
+      "height": 720,
+      "encoding": {
+        "mode": "libx264-crf",
+        "codec": "h264",
+        "profile": "Main",
+        "pixelFormat": "yuv420p",
+        "fps": 25.0,
+        "audioCodec": "aac",
+        "crf": 24,
+        "level": "3.1",
+        "maxrate": "1250k",
+        "bufsize": "2500k",
+        "audioBitrate": "96k",
+        "audioChannels": 2
+      }
     }
   }
 }

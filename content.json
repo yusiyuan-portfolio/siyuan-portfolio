@@ -14,6 +14,30 @@
   },
   "films": [
     {
+      "id": "jackery-hp3600-plus",
+      "title": "Jackery HomePower 3600 Plus 产品片",
+      "subtitle": "脚本创作、文案、项目管理",
+      "description": "",
+      "platform": "",
+      "cover": "/media/jackery-hp3600-plus.jpg",
+      "file": "/media/jackery-hp3600-plus.mp4",
+      "preview": "",
+      "url": "",
+      "demo": false
+    },
+    {
+      "id": "jackery-e5000-plus",
+      "title": "Jackery Explorer 5000 Plus 产品片",
+      "subtitle": "脚本创作、文案、项目管理",
+      "description": "",
+      "platform": "",
+      "cover": "/media/jackery-e5000-plus.jpg",
+      "file": "/media/jackery-e5000-plus.mp4",
+      "preview": "",
+      "url": "",
+      "demo": false
+    },
+    {
       "id": "jackery-explorer-100d",
       "title": "Jackery Explorer 100D 产品片",
       "subtitle": "剪辑、AI修改画面",
