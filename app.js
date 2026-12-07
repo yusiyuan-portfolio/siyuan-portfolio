@@ -31,16 +31,66 @@ function caseStudyDetails(item){
   if(!Array.isArray(sections)||!sections.length)return '';
   return `<section class="case-study-details" aria-label="策划案详细介绍"><div class="case-study-details-heading"><span>项目思路</span><p>从人群洞察到体验与活动构思</p></div><div class="case-study-grid">${sections.map(section=>`<section class="case-study-section"><h3>${esc(section.title)}</h3><p>${esc(section.body)}</p></section>`).join('')}</div></section>`;
 }
+const filmCollections=[
+  {key:'jackery',title:'Jackery 创作统筹',short:'Jackery 统筹',ids:[
+    'jackery-hp3600-plus','jackery-e5000-plus',
+    'c36c60df-b1ba-4ac9-a608-0b0ba8d7add1','9a6d58e1-a3c7-4af3-929f-ba9628fb5747'
+  ]},
+  {key:'campus',title:'大学作品',short:'大学作品',ids:[
+    '1c48d6cf-c3f0-429d-b1a9-170bf92bf64a','film-2','0ee7eca6-3f75-426f-b7a2-57ead8456414'
+  ]},
+  {key:'editing',title:'个人剪辑与创作',short:'个人剪辑',ids:[
+    'jackery-explorer-100d','7abc6585-d5cc-4aaf-81d7-6a294042debb','film-1'
+  ]}
+];
+function groupFilms(films){
+  const remaining=new Map(films.map(item=>[item.id,item]));
+  const groups=filmCollections.map(({key,title,short,ids})=>{
+    const items=[];
+    for(const id of ids){
+      if(!remaining.has(id))continue;
+      items.push(remaining.get(id));
+      remaining.delete(id);
+    }
+    for(const [id,item] of remaining){
+      if(item.filmGroup===key){items.push(item);remaining.delete(id);}
+    }
+    return {key,title,short,items};
+  });
+  // Keep future uploads visible until their category is assigned.
+  if(remaining.size)groups.push({key:'other',title:'其他作品',short:'其他',items:[...remaining.values()]});
+  return groups.filter(group=>group.items.length);
+}
+function renderFilmGroups(films){
+  const groups=groupFilms(films);
+  const nav=groups.map(({key,title,short,items})=>
+    `<a href="#films-${key}" aria-label="${title}，${items.length} 部"><span class="film-wide-label">${title}</span><span class="film-short-label">${short}</span><span class="film-total">${String(items.length).padStart(2,'0')}</span></a>`
+  ).join('');
+  let number=0;
+  const list=groups.map(({key,title,items})=>
+    `<div class="film-group" id="films-${key}" role="group" aria-labelledby="films-${key}-title">
+      <h3 class="film-group-title" id="films-${key}-title">${title}<span>${items.length} 部</span></h3>
+      <div class="film-list">${items.map(item=>renderFilmCard(item,number++)).join('')}</div>
+    </div>`
+  ).join('');
+  return `<div class="films-layout">
+    <div class="film-side">
+      <div class="films-caption reveal"><span class="section-number">01 / SELECTED WORK</span><div class="section-title"><h2>视频作品<em>Films.</em></h2></div><p>从创意到执行，都行</p></div>
+      ${nav?`<nav class="film-index" aria-label="视频分类">${nav}</nav>`:''}
+    </div>
+    <div class="film-groups">${list||empty}</div>
+  </div>`;
+}
 function renderFilmCard(i,n){
   const external=!i.file&&i.platform==='YouTube'&&url(i.url);
   const action=external?'在 YouTube 观看':'观看作品';
-  const card=`<div class="film-cover">${image(i.cover,i.title)}${demo(i)}<span class="play-control"><b aria-hidden="true">▶</b>${action}</span></div><div class="work-meta"><div><h3>${esc(i.title)}</h3><p>${esc(i.subtitle)}</p></div><span>${String(n+1).padStart(2,'0')}</span></div>`;
+  const card=`<div class="film-cover">${image(i.cover,i.title)}${demo(i)}<span class="play-control"><b aria-hidden="true">▶</b>${action}</span></div><div class="work-meta"><div><h4>${esc(i.title)}</h4><p>${esc(i.subtitle)}</p></div><span>${String(n+1).padStart(2,'0')}</span></div>`;
   return external
     ? `<a class="work-card reveal youtube-film" data-id="${esc(i.id)}" href="${esc(external)}" target="_blank" rel="noopener noreferrer">${card}</a>`
     : `<button class="work-card reveal" data-kind="films" data-id="${esc(i.id)}">${card}</button>`;
 }
 function render(d){d={...d,products:Array.isArray(d.products)?d.products:[]};content=d;const productSection=renderProducts(d.products);const p=d.profile;document.title=`${p.name} · 视频、策划与内容`;document.querySelector('.wordmark span').textContent=p.name;
-root.innerHTML=`<section class="hero" id="intro"><div class="hero-sticky"><div class="hero-haze"></div><div class="hero-upper"><p class="hero-roles">${esc(p.roles)}</p><p class="hero-meta">${esc(p.location)}<br>${esc(p.note)}</p></div><div class="hero-main"><p class="hello">${esc(p.hello)}</p><h1>${esc(p.name)}<span class="name-en">${esc(p.englishName.replace(/YU$/i,'').trim()||p.englishName)}</span></h1><p class="hero-intro">${esc(p.intro)}</p></div><div class="hero-bottom"><span class="scroll-hint"><i class="scroll-line" aria-hidden="true"></i>向下探索我的作品</span><span>FILM · STRATEGY · CONTENT</span></div><a class="hero-image" href="${esc(url(p.heroImage))}" target="_blank" rel="noopener noreferrer" aria-label="查看高清个人简介">${image(p.heroImage,`${p.name}的一页纸个人简介：工作经历与能力`)}</a></div></section><div class="wrap"><section class="manifesto"><span class="eyebrow reveal">A LITTLE ABOUT MY WORK</span><div class="reveal"><h2>${esc(p.about)}</h2><p>${esc(p.aboutDetail)}</p></div></section><section class="section" id="films"><div class="films-layout"><div class="films-caption reveal"><span class="section-number">01 / SELECTED WORK</span><div class="section-title"><h2>视频作品<em>Films.</em></h2></div><p>从创意到执行，都行</p></div><div class="film-list">${d.films.map(renderFilmCard).join('')||empty}</div></div></section><section class="section" id="decks"><span class="section-number reveal">02 / IDEAS & STRATEGY</span><div class="section-title reveal"><h2>策划案<em>Proposals.</em></h2><span class="count">${String(d.decks.length).padStart(2,'0')} PROJECTS</span></div><div class="decks-grid">${d.decks.map(renderDeckCard).join('')||empty}</div></section>${productSection}<section class="section" id="accounts"><span class="section-number reveal">04 / SOCIAL PRESENCE</span><div class="section-title reveal"><h2>运营账号<em>Accounts.</em></h2><span class="count">${String(d.accounts.length).padStart(2,'0')} ACCOUNTS</span></div><div class="account-list">${d.accounts.map(i=>`<button class="account-row reveal" data-kind="accounts" data-id="${esc(i.id)}"><span class="account-mark">${i.cover?image(i.cover,i.title):esc((i.platform||i.title).slice(0,2).toUpperCase())}</span><span><h3>${esc(i.title)}</h3><span class="account-platform">${esc(i.platform)}</span></span><p>${esc(i.subtitle)}</p><span class="account-action">${i.url?'查看账号':'了解更多'}</span></button>`).join('')||empty}</div></section><footer class="closing"><h2 class="reveal">Thanks for scrolling.</h2><div class="footer-row"><span>${esc(p.name)} / ${esc(p.englishName)}<br>视频 · 策划 · 内容</span>${p.email?`<a class="contact" href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}<a href="#intro">回到顶部</a></div>${Object.values(categories).some((_,n)=>d[Object.keys(categories)[n]].some(x=>x.demo))?'<p class="sample-note">部分作品为版式示例，真实内容待更新。</p>':''}</footer></div>`;setupMotion();}
+root.innerHTML=`<section class="hero" id="intro"><div class="hero-sticky"><div class="hero-haze"></div><div class="hero-upper"><p class="hero-roles">${esc(p.roles)}</p><p class="hero-meta">${esc(p.location)}<br>${esc(p.note)}</p></div><div class="hero-main"><p class="hello">${esc(p.hello)}</p><h1>${esc(p.name)}<span class="name-en">${esc(p.englishName.replace(/YU$/i,'').trim()||p.englishName)}</span></h1><p class="hero-intro">${esc(p.intro)}</p></div><div class="hero-bottom"><span class="scroll-hint"><i class="scroll-line" aria-hidden="true"></i>向下探索我的作品</span><span>FILM · STRATEGY · CONTENT</span></div><a class="hero-image" href="${esc(url(p.heroImage))}" target="_blank" rel="noopener noreferrer" aria-label="查看高清个人简介">${image(p.heroImage,`${p.name}的一页纸个人简介：工作经历与能力`)}</a></div></section><div class="wrap"><section class="manifesto"><span class="eyebrow reveal">A LITTLE ABOUT MY WORK</span><div class="reveal"><h2>${esc(p.about)}</h2><p>${esc(p.aboutDetail)}</p></div></section><section class="section" id="films">${renderFilmGroups(d.films)}</section><section class="section" id="decks"><span class="section-number reveal">02 / IDEAS & STRATEGY</span><div class="section-title reveal"><h2>策划案<em>Proposals.</em></h2><span class="count">${String(d.decks.length).padStart(2,'0')} PROJECTS</span></div><div class="decks-grid">${d.decks.map(renderDeckCard).join('')||empty}</div></section>${productSection}<section class="section" id="accounts"><span class="section-number reveal">04 / SOCIAL PRESENCE</span><div class="section-title reveal"><h2>运营账号<em>Accounts.</em></h2><span class="count">${String(d.accounts.length).padStart(2,'0')} ACCOUNTS</span></div><div class="account-list">${d.accounts.map(i=>`<button class="account-row reveal" data-kind="accounts" data-id="${esc(i.id)}"><span class="account-mark">${i.cover?image(i.cover,i.title):esc((i.platform||i.title).slice(0,2).toUpperCase())}</span><span><h3>${esc(i.title)}</h3><span class="account-platform">${esc(i.platform)}</span></span><p>${esc(i.subtitle)}</p><span class="account-action">${i.url?'查看账号':'了解更多'}</span></button>`).join('')||empty}</div></section><footer class="closing"><h2 class="reveal">Thanks for scrolling.</h2><div class="footer-row"><span>${esc(p.name)} / ${esc(p.englishName)}<br>视频 · 策划 · 内容</span>${p.email?`<a class="contact" href="mailto:${esc(p.email)}">${esc(p.email)}</a>`:''}<a href="#intro">回到顶部</a></div>${Object.values(categories).some((_,n)=>d[Object.keys(categories)[n]].some(x=>x.demo))?'<p class="sample-note">部分作品为版式示例，真实内容待更新。</p>':''}</footer></div>`;setupMotion();}
 function setupMotion(){
   animationCleanup();
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,6 +98,9 @@ function setupMotion(){
   const reveals=[...document.querySelectorAll('.reveal')];
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pending');observer.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -15px 0px'});
   if(!reduced)reveals.forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('pending');observer.observe(el)}});
+  const filmGroups=[...root.querySelectorAll('.film-group')];
+  const filmLinks=[...root.querySelectorAll('.film-index a')];
+  let currentFilmGroup=-1;
   let ticking=false;
   const hero=document.querySelector('.hero'),stage=document.querySelector('.hero-sticky'),scene=document.querySelector('.hero-image');
   const texts=[...document.querySelectorAll('.hero-upper,.hero-main,.hero-bottom')];
@@ -66,6 +119,16 @@ function setupMotion(){
       scene.tabIndex=eased>.95?0:-1;
       scene.setAttribute('aria-hidden',String(eased===0));
       texts.forEach(el=>{el.style.opacity=String(1-clamp(progress/.32));el.style.transform=`translateY(${-Math.min(progress/.32,1)*24}px)`;});
+    }
+    const marker=Math.max(155,innerHeight*.32);
+    let group=0;
+    filmGroups.forEach((node,index)=>{if(node.getBoundingClientRect().top<=marker)group=index});
+    if(group!==currentFilmGroup){
+      filmLinks.forEach((link,index)=>{
+        if(index===group)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+      currentFilmGroup=group;
     }
     let active='';
     document.querySelectorAll('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.42)active=s.id});
