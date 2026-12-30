@@ -14,6 +14,18 @@
   },
   "films": [
     {
+      "id": "jackery-ai-station-hello-world",
+      "title": "Jackery AI Station 概念片《Hello, world》",
+      "subtitle": "全流程使用 AI 制作",
+      "description": "",
+      "platform": "",
+      "cover": "/media/jackery-ai-station-hello-world.jpg",
+      "file": "/media/jackery-ai-station-hello-world.mp4",
+      "preview": "",
+      "url": "",
+      "demo": false
+    },
+    {
       "id": "jackery-hp3600-plus",
       "title": "Jackery HomePower 3600 Plus 产品片",
       "subtitle": "脚本创作、文案、项目管理",

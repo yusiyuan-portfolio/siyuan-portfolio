@@ -216,6 +216,30 @@
         "audioBitrate": "96k",
         "audioChannels": 2
       }
+    },
+    "/media/jackery-ai-station-hello-world.mp4": {
+      "bytes": 8022460,
+      "duration": 58.518,
+      "encoding": {
+        "audioBitrate": "96k",
+        "audioChannels": 2,
+        "audioCodec": "aac",
+        "bufsize": "2800k",
+        "codec": "h264",
+        "crf": 24,
+        "fps": 30,
+        "level": "3.1",
+        "maxrate": "1400k",
+        "mode": "libx264-crf",
+        "pixelFormat": "yuv420p",
+        "profile": "Main"
+      },
+      "height": 720,
+      "outputHash": "24083cce194abec4541e4af664abbf429ba7e2396ad06a0c8b63668431da579e",
+      "sourceBytes": 100461877,
+      "sourceHash": "c8127b623278836acbbab47cdc7ab250a693605a570ee527a3c83c11789302ab",
+      "src": "/media/mobile/jackery-ai-station-hello-world.mp4",
+      "width": 1280
     }
   }
 }
